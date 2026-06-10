@@ -1,0 +1,128 @@
+<html>
+    <body style="text-align:center; margin-top:50px;">
+
+    <h1>Introduction</h1>
+    <p id="message">Welcome to my portfolio!</p>
+    <input type="text" id="nameBox" placeholder="Enter your name">
+    <br><br>
+    <button onclick="darkMode()">Enable Dark Mode</button>
+
+    <hr>
+
+    <h1>About Me</h1>
+    <p id="textHide">Hello! My name is Ruby and my favorite coding language is Python.</p>    
+    <button onclick="hideText()">Hide Text</button>
+    <button onclick="showText()">Show Text</button>
+
+    <hr>
+
+    <h1>My Projects</h1>
+    <p id="htmlProject">HTML Project</p>
+    <p id="jsProject">JS Project</p>
+    <p id="project">Other Project</p>
+    
+    <button onclick="showJSOnly()">Show JS Only</button>
+    <button onclick="showAllProjects()">Show All</button>
+
+    <hr>
+
+    <h1>Favorite Quotes</h1>
+    <p id="quoteDisplay">"Never give up!"</p>
+    <button onclick="nextQuote()">Next Quote</button>
+
+    <hr>
+
+    <h1>Contact & Hire Me</h1>
+    <p id="display">Fill out the form below:</p>
+    
+    <input type="text" id="contactNameBox" placeholder="Enter Name"><br><br>
+    <input type="text" id="emailBox" placeholder="Enter Email"><br><br>
+    <input type="text" id="hoursBox" placeholder="Enter Estimated Hours"><br><br>
+    <input type="text" id="rateBox" placeholder="Enter Hourly Rate"><br><br>
+    <button onclick="submitBox()">Submit</button>
+
+    <script>
+        // --- FEATURE 1: Dark Mode ---
+        function darkMode() {
+            let name = document.getElementById("nameBox").value;
+            
+            if (name != "") {
+                document.getElementById("message").innerText = "Welcome, " + name + "!";
+            }
+
+            document.body.style.backgroundColor = "black";
+            document.body.style.color = "white";
+        }
+
+        // --- FEATURE 2: Show/Hide Text ---
+        function hideText() {
+            document.getElementById("textHide").style.display = "none";
+        }
+        function showText() {
+            document.getElementById("textHide").style.display = "block";
+        }
+
+        // --- FEATURE 3: Project Filter ---
+        function showJSOnly() {
+            document.getElementById("jsProject").style.display = "block";
+            document.getElementById("htmlProject").style.display = "none";
+            document.getElementById("project").style.display = "none";
+        }
+        function showAllProjects() {
+            document.getElementById("jsProject").style.display = "block";
+            document.getElementById("htmlProject").style.display = "block";
+            document.getElementById("project").style.display = "block";
+        }
+
+        // --- FEATURE 4: Quote Slider ---
+        let quotes = [
+            "Never give up!", 
+            "Coding is fun!", 
+            "Practice makes perfect!"
+        ];
+        let index = 0;
+
+        function nextQuote() {
+            index = index + 1;
+            
+            // Basic 'if' statement to reset the slider so it doesn't break
+            if (index == 3) {
+                index = 0;
+            }
+            
+            document.getElementById("quoteDisplay").innerText = quotes[index];
+        }
+
+        // --- FEATURE 5: Contact Form ---
+        function submitBox() {
+            let name = document.getElementById("contactNameBox").value;
+            let email = document.getElementById("emailBox").value;
+            let hours = document.getElementById("hoursBox").value;
+            let rate = document.getElementById("rateBox").value;
+
+            if (name == "") {
+                document.getElementById("display").innerText = "Please enter your name";
+                document.getElementById("display").style.color = "red";
+            } 
+            else if (email == "") {
+                document.getElementById("display").innerText = "Please enter your email";
+                document.getElementById("display").style.color = "red";
+            } 
+            else if (hours == "") {
+                document.getElementById("display").innerText = "Please enter your hours";
+                document.getElementById("display").style.color = "red";
+            } 
+            else if (rate == "") {
+                document.getElementById("display").innerText = "Please enter your hourly rate";
+                document.getElementById("display").style.color = "red";
+            } 
+            else {
+                let total = hours * rate;
+                document.getElementById("display").innerText = 
+                    "Hello " + name + ", we received your email " + email + ". Your total price is $" + total + ".";
+                document.getElementById("display").style.color = "green";
+            }
+        }
+    </script>
+    </body>
+</html>
